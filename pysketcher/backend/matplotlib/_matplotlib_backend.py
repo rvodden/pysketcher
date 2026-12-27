@@ -104,3 +104,6 @@ class MatplotlibBackend(Backend):
     def save_animation(self, filename: str):
         animation: ArtistAnimation = self._camera.animate(interval=self._INTERVAL)
         animation.save(filename)
+
+    def close(self) -> None:
+        plt.close(self._fig)

@@ -1,3 +1,4 @@
+import matplotlib.pyplot as plt
 import numpy as np
 import pytest
 from hypothesis.strategies import register_type_strategy
@@ -20,3 +21,10 @@ def add_np(doctest_namespace):
     doctest_namespace["np"] = np
     doctest_namespace["ps"] = ps
     doctest_namespace["MatplotlibBackend"] = MatplotlibBackend
+
+
+@pytest.fixture(autouse=True)
+def close_matplotlib_figures():
+    """Close any open Matplotlib figures after each test."""
+    yield
+    plt.close("all")

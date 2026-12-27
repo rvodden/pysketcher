@@ -1,4 +1,5 @@
-from typing import Callable, List, Tuple, Type, Union
+from types import TracebackType
+from typing import Callable, List, Optional, Tuple, Type, Union
 
 from pysketcher._drawable import Drawable
 from pysketcher.backend.backend import Backend
@@ -103,3 +104,24 @@ class Figure:
     def save_animation(self, filename: str):
         """Saves a previously rendered animation to a file."""
         self._backend.save_animation(filename)
+
+    def close(self) -> None:
+        """Closes the underlying backend figure and releases its resources."""
+        self._backend.close()
+
+    def __enter__(self) -> "Figure":
+        """Enters a context manager for the figure.
+
+        Returns:
+            The figure instance.
+        """
+        return self
+
+    def __exit__(
+        self,
+        exc_type: Optional[Type[BaseException]],
+        exc_val: Optional[BaseException],
+        exc_tb: Optional[TracebackType],
+    ) -> None:
+        """Exits the context manager and closes the figure."""
+        self.close()
