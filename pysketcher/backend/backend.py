@@ -32,3 +32,7 @@ class Backend(ABC):
 
     def save_animation(self, filename: str):
         raise NotImplementedError("This backend doesn't implement animation.")
+
+    def close(self) -> None:  # noqa: B027
+        """Release any resources held by the backend."""
+        return None
